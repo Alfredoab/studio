@@ -1,5 +1,6 @@
 export interface Food {
   name: string;
+  name_es?: string;
   protein: number; // protein per 100g
 }
 
