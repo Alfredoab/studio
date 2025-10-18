@@ -31,7 +31,8 @@ const getFoodInfoPrompt = ai.definePrompt({
   output: {schema: GetFoodInfoOutputSchema},
   prompt: `You are a nutritional information AI. For the given food item, provide the estimated protein content in grams per 100g.
   
-  If you cannot determine the food item, return a protein value of 0.
+  The name should be the most common, title-cased English name for the food.
+  If you cannot determine the food item, or it has no protein, return a protein value of 0.
   Use the most common form of the food unless specified otherwise. For example, for "chicken", assume "cooked chicken breast".
 
   Food Item: {{{foodName}}}

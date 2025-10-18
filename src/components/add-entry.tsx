@@ -12,9 +12,10 @@ interface AddEntryProps {
   addManualEntry: (food: Food, quantity: number) => void;
   addAnalyzedEntry: (item: AnalyzedFoodItem) => void;
   foodDatabase: Food[];
+  addFoodToDatabase: (food: Food) => void;
 }
 
-export function AddEntry({ addManualEntry, addAnalyzedEntry, foodDatabase }: AddEntryProps) {
+export function AddEntry({ addManualEntry, addAnalyzedEntry, foodDatabase, addFoodToDatabase }: AddEntryProps) {
   const [activeTab, setActiveTab] = useState("manual");
 
   const handleVoiceEntry = () => {
@@ -41,7 +42,7 @@ export function AddEntry({ addManualEntry, addAnalyzedEntry, foodDatabase }: Add
         </TabsTrigger>
       </TabsList>
       <TabsContent value="manual">
-        <ManualEntry onAddEntry={addManualEntry} foodDatabase={foodDatabase} />
+        <ManualEntry onAddEntry={addManualEntry} foodDatabase={foodDatabase} onAiFoodAdd={addFoodToDatabase} />
       </TabsContent>
       <TabsContent value="voice">
         <VoiceEntry onVoiceEntry={handleVoiceEntry} />

@@ -12,9 +12,10 @@ import { getFoodInfo } from '@/ai/flows/get-food-info';
 interface ManualEntryProps {
   onAddEntry: (food: Food, quantity: number) => void;
   foodDatabase: Food[];
+  onAiFoodAdd: (food: Food) => void;
 }
 
-export function ManualEntry({ onAddEntry, foodDatabase }: ManualEntryProps) {
+export function ManualEntry({ onAddEntry, foodDatabase, onAiFoodAdd }: ManualEntryProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
   const [quantity, setQuantity] = useState('');
@@ -61,18 +62,19 @@ export function ManualEntry({ onAddEntry, foodDatabase }: ManualEntryProps) {
     setIsSearching(true);
     try {
       const result = await getFoodInfo({ foodName: searchTerm });
-      if (result) {
+      if (result && result.protein > 0) {
         const newFood: Food = {
           name: result.name,
           protein: result.protein,
         };
+        onAiFoodAdd(newFood);
         setSelectedFood(newFood);
         setSearchTerm(newFood.name);
       } else {
          toast({
           variant: "destructive",
           title: "Food not found",
-          description: `Could not find information for "${searchTerm}".`,
+          description: `Could not find nutritional information for "${searchTerm}".`,
         });
       }
     } catch (error) {
@@ -111,7 +113,7 @@ export function ManualEntry({ onAddEntry, foodDatabase }: ManualEntryProps) {
                       className="px-3 py-2 text-sm hover:bg-accent cursor-pointer"
                       onClick={() => handleSelectFood(food)}
                     >
-                      {food.name} <span className="text-muted-foreground">({food.name_es})</span>
+                      {food.name} {food.name_es ? <span className="text-muted-foreground">({food.name_es})</span> : null}
                     </li>
                   ))}
                 </ul>

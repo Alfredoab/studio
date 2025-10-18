@@ -6,16 +6,24 @@ import { Header } from '@/components/header';
 import { DailySummary } from '@/components/daily-summary';
 import { FoodLog } from '@/components/food-log';
 import { AddEntry } from '@/components/add-entry';
-import { foods as foodDatabase } from '@/lib/db';
+import { foods as initialFoodDatabase } from '@/lib/db';
 
 const DAILY_PROTEIN_GOAL = 150; // in grams
 
 export default function Home() {
   const [logEntries, setLogEntries] = useState<LogEntry[]>([]);
+  const [foodDatabase, setFoodDatabase] = useState<Food[]>(initialFoodDatabase);
 
   const totalProtein = useMemo(() => {
     return logEntries.reduce((sum, entry) => sum + entry.totalProtein, 0);
   }, [logEntries]);
+
+  const addFoodToDatabase = (food: Food) => {
+    // Avoid adding duplicates
+    if (!foodDatabase.some(f => f.name.toLowerCase() === food.name.toLowerCase())) {
+      setFoodDatabase(prevDb => [food, ...prevDb]);
+    }
+  };
 
   const addLogEntry = (
     item: Food | AnalyzedFoodItem,
@@ -64,6 +72,7 @@ export default function Home() {
               addManualEntry={addManualFoodAsLogEntry}
               addAnalyzedEntry={addAnalyzedItemAsLogEntry} 
               foodDatabase={foodDatabase} 
+              addFoodToDatabase={addFoodToDatabase}
             />
           </div>
         </div>
