@@ -65,6 +65,7 @@ export function ManualEntry({ onAddEntry, foodDatabase, onAiFoodAdd }: ManualEnt
       if (result && result.protein > 0) {
         const newFood: Food = {
           name: result.name,
+          name_es: result.name_es,
           protein: result.protein,
         };
         onAiFoodAdd(newFood);
