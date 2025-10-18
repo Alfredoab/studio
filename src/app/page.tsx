@@ -44,6 +44,10 @@ export default function Home() {
     addLogEntry(food, quantity);
   };
 
+  const deleteLogEntry = (id: string) => {
+    setLogEntries(prevEntries => prevEntries.filter(entry => entry.id !== id));
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -64,7 +68,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-8">
-          <FoodLog logEntries={logEntries} />
+          <FoodLog logEntries={logEntries} deleteLogEntry={deleteLogEntry} />
         </div>
       </main>
     </div>

@@ -1,12 +1,15 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { UtensilsCrossed, Salad, Beef, Fish } from 'lucide-react';
+import { UtensilsCrossed, Salad, Beef, Fish, Trash2 } from 'lucide-react';
 import type { LogEntry } from "@/lib/types";
 import { formatDistanceToNow } from 'date-fns';
+import { Button } from "./ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 interface FoodLogProps {
   logEntries: LogEntry[];
+  deleteLogEntry: (id: string) => void;
 }
 
 const getFoodIcon = (foodName: string) => {
@@ -23,7 +26,17 @@ const getFoodIcon = (foodName: string) => {
   return <UtensilsCrossed className="h-6 w-6 text-primary" />;
 }
 
-export function FoodLog({ logEntries }: FoodLogProps) {
+export function FoodLog({ logEntries, deleteLogEntry }: FoodLogProps) {
+  const { toast } = useToast();
+  
+  const handleDelete = (entry: LogEntry) => {
+    deleteLogEntry(entry.id);
+    toast({
+      title: "Entry Removed",
+      description: `${entry.food.name} has been removed from your log.`,
+    });
+  }
+
   return (
     <Card className="shadow-lg">
       <CardHeader>
@@ -40,7 +53,7 @@ export function FoodLog({ logEntries }: FoodLogProps) {
             {logEntries.map((entry) => (
               <Card key={entry.id} className="bg-muted/30">
                 <CardContent className="p-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-4">
                       <div className="bg-primary/10 p-3 rounded-full">
                         {getFoodIcon(entry.food.name)}
@@ -50,11 +63,16 @@ export function FoodLog({ logEntries }: FoodLogProps) {
                         <p className="text-sm text-muted-foreground">{entry.quantity}g</p>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-bold text-lg text-primary">{entry.totalProtein.toFixed(1)}g</p>
+                    <div className="flex items-center gap-4">
+                      <div className="text-right">
+                        <p className="font-bold text-lg text-primary">{entry.totalProtein.toFixed(1)}g</p>
                        <p className="text-xs text-muted-foreground">
                         {formatDistanceToNow(entry.timestamp, { addSuffix: true })}
                       </p>
+                      </div>
+                      <Button variant="ghost" size="icon" onClick={() => handleDelete(entry)} aria-label="Delete entry">
+                        <Trash2 className="h-5 w-5 text-muted-foreground hover:text-destructive" />
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
